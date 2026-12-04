@@ -2,6 +2,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Build log](#build-log)
+    * [2026-12-04 21:54 (German time)](#2026-12-04-2154-german-time)
     * [2026-11-24 09:33 (German time)](#2026-11-24-0933-german-time)
     * [2026-11-15 22:54 (German time)](#2026-11-15-2254-german-time)
     * [2026-11-08 10:31 (German time)](#2026-11-08-1031-german-time)
@@ -59,6 +60,10 @@
 
 
 # Build log
+
+## 2026-12-04 21:54 (German time)
+
+- added new difficulty `random-char` where there is a 40% chance to reveal the character. the first character of each word is shown like in normal difficulty and symbols are still preserved as usual
 
 ## 2026-11-24 09:33 (German time)
 

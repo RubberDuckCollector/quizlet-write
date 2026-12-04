@@ -1,6 +1,8 @@
+import random
 import my_modules.constants
 
-VALID_DIFFICULTIES = ["easy", "normal", "hard", "hard-with-spaces", "very-hard"]
+
+VALID_DIFFICULTIES = ["easy", "normal", "hard", "hard-with-spaces", "very-hard", "random-char"]
 
 
 # https://www.geeksforgeeks.org/how-to-find-chinese-and-japanese-character-in-a-string-in-python/
@@ -234,6 +236,62 @@ def make_easy_hint(msg: str) -> str:
     hint = list(hint)
     for i in slashes:
         hint[i] = "/"  # put the slashes back into the hint at the end to preserve the hint
+
+    hint = "".join(hint)
+
+    return hint
+
+
+def make_random_char_hint(msg: str) -> str:
+    hint = ""
+
+    slashes = [i for i in range(len(msg)) if msg[i] == "/"]
+    msg = msg.replace("/", " ")
+
+    msg = list(msg)  # type: ignore # turn the string into a list of chars
+
+    i = 0
+
+    given_chars_in_hint = 1
+
+    inside_brackets = False
+
+    while True:
+        try:
+            char = msg[i]
+            if char in ['(', '（']:
+                inside_brackets = True
+                hint += char
+            elif char in [')', '）']:
+                inside_brackets = False
+                hint += char
+            elif inside_brackets:
+                hint += char
+            elif not char.isalpha():
+                if char.isspace():
+                    given_chars_in_hint = 1  # reset ready for the next word
+                hint += char
+            else:
+                if given_chars_in_hint > 0:
+                    hint += char
+                    given_chars_in_hint -= 1
+                else:
+                    rand_char = random.randint(1, 10)
+                    if rand_char <= 4:
+                        hint += char
+                    elif is_japanese_char(char) or is_chinese_char(char):  
+                        hint += '＿'
+                    else:
+                        hint += '_'
+
+            i += 1  # increment i, ready for the next element of the list
+
+        except IndexError:
+            break
+
+    hint = list(hint)
+    for i in slashes:
+        hint[i] = "/"
 
     hint = "".join(hint)
 

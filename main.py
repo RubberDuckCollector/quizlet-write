@@ -256,6 +256,8 @@ def quiz(card_set: dict, p_args, p_start_time: str):
                         hint = my_modules.hint_system.make_hard_with_spaces_hint(answer)
                     elif p_args.difficulty == my_modules.hint_system.VALID_DIFFICULTIES[4]:
                         hint = my_modules.hint_system.make_very_hard_hint()
+                    elif p_args.difficulty == my_modules.hint_system.VALID_DIFFICULTIES[5]:
+                        hint = my_modules.hint_system.make_random_char_hint(answer)
 
                     # print(i) -> print the first side of the card
                     # print(prompt) -> print the first side of the card
@@ -727,7 +729,7 @@ def main():
     if args.difficulty in my_modules.hint_system.VALID_DIFFICULTIES:
         pass
     else:
-        print("Error: difficulty selection can only be one of: easy | normal | hard | hard-with-spaces | very-hard")
+        print("Error: difficulty selection can only be one of: easy | normal | hard | hard-with-spaces | very-hard | random-char")
         return
 
     print("Rendering cards...")
