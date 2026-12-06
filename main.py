@@ -82,11 +82,10 @@ def print_round_breakdown(
     print()
 
 
-def dump_results_to_records_file(p_start_time, p_this_sessions_temp_results_file: str) -> str:
+def dump_results_to_records_file(p_start_time, p_end_time, p_this_sessions_temp_results_file: str) -> str:
     # when the session ends, find out when that is to put it in the session's file name
-    end_time = str(datetime.now())
     # this copies the data in this_sessions_temp_results_file to the records file for that session
-    session_dir = f"stats/records/Session_{p_start_time}_to_{end_time}"
+    session_dir = f"stats/records/Session_{p_start_time}_to_{p_end_time}"
     os.mkdir(session_dir)
     with open(p_this_sessions_temp_results_file, 'r') as results_f, open(f"{session_dir}/session.txt", 'a') as record_f:
         for line in results_f:
@@ -452,6 +451,8 @@ def quiz(card_set: dict, p_args, p_start_time: str):
 
             f.write("If you want to compute this data, there will be a session.json file in the session's folder.")
 
+        end_time = str(datetime.now())
+
         session_data = {
             "file_path_to_cards": sys.argv[1],
             "difficulty": p_args.difficulty,
@@ -468,7 +469,7 @@ def quiz(card_set: dict, p_args, p_start_time: str):
         new_cards_completed = 0
 
         if not p_args.test:
-            this_sessions_dir = dump_results_to_records_file(p_start_time, this_sessions_temp_results_file)
+            this_sessions_dir = dump_results_to_records_file(p_start_time, end_time, this_sessions_temp_results_file)
             width_per_label = 0.3
 
             # finds the smallest and biggest numbers in `y_axes`
@@ -507,7 +508,7 @@ def quiz(card_set: dict, p_args, p_start_time: str):
             # call plot graph here
             # DEBUGGING
 
-            my_modules.plotting.plot_session_graph(x_axes, y_axes, min_each_round, max_each_round, NUM_CARDS, p_start_time, this_sessions_dir, sys.argv[1])
+            my_modules.plotting.plot_session_graph(x_axes, y_axes, min_each_round, max_each_round, NUM_CARDS, p_start_time, end_time, this_sessions_dir, sys.argv[1])
 
             # after the record file is done, print the session breakdown to the user
 

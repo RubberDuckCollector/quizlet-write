@@ -2,6 +2,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Build log](#build-log)
+    * [2026-12-06 01:35 (German time)](#2026-12-06-0135-german-time)
     * [2026-12-04 21:54 (German time)](#2026-12-04-2154-german-time)
     * [2026-11-24 09:33 (German time)](#2026-11-24-0933-german-time)
     * [2026-11-15 22:54 (German time)](#2026-11-15-2254-german-time)
@@ -60,6 +61,10 @@
 
 
 # Build log
+
+## 2026-12-06 01:35 (German time)
+
+- added information to session graph: now tells you when the session started and when it ended at the top of the PDF
 
 ## 2026-12-04 21:54 (German time)
 
