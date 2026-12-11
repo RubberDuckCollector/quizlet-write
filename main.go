@@ -1,19 +1,30 @@
 package main
 
 import (
+	"context"
 	"fmt"
+	"github.com/urfave/cli/v3"
+	"log"
 	"os"
 )
 
 func main() {
-	// quiz()
+	cmd := &cli.Command{
+		Name:  "quizlet_write",
+		Usage: "Learn vocabulary",
+		Action: func(context.Context, *cli.Command) error {
+			quiz()
+			return nil
+		},
+		Arguments: []cli.Argument{
+			&cli.StringArg{
+				Name: "flashcard_filepath",
+			},
+		},
+	}
 
-	// programName := os.Args[0]
-	fmt.Println(os.Args)
-	for i := range os.Args {
-		if os.Args[i] == "-test" {
-			fmt.Println("test found")
-		}
+	if err := cmd.Run(context.Background(), os.Args); err != nil {
+		log.Fatal(err)
 	}
 }
 
