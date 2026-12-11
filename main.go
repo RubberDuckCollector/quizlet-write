@@ -10,6 +10,11 @@ func main() {
 
 	// programName := os.Args[0]
 	fmt.Println(os.Args)
+	for i := range os.Args {
+		if os.Args[i] == "-test" {
+			fmt.Println("test found")
+		}
+	}
 }
 
 func clearScreen() {
