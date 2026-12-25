@@ -264,14 +264,14 @@ def quiz(card_set: dict, p_args, p_start_time: str):
                     # print(answer) -> print the answer/other side of the card
                     # print(hint) -> print the hint for the answer
 
-                    current_percent_correct = round((num_correct / num_answered), 2) * 100 if num_answered > 0 else 0.0
+                    current_percent_correct = (num_correct / num_answered) * 100 if num_answered > 0 else 0.0
 
                     # this is the percentage completed in the current set
                     progress = round(num_answered / len(card_set) * 100, 2) if num_answered > 0 else 0.0
 
                     print(f"Working from file {my_modules.color.Color.Dim}{os.path.basename(p_args.flashcard_file_path)}{my_modules.color.Color.Reset}{test_indicator}{hide_inputs_indicator}")
                     print(f"Remaining: {num_remaining}")
-                    print(f"Correct: {my_modules.color.Color.Green}{num_correct}{my_modules.color.Color.Reset} ({round(current_percent_correct, 2)}%)")
+                    print(f"Correct: {my_modules.color.Color.Green}{num_correct}{my_modules.color.Color.Reset} ({round(current_percent_correct, 3)}%)")
                     print(f"Incorrect: {my_modules.color.Color.Red}{num_incorrect}{my_modules.color.Color.Reset}")
                     print(f"Progress: {my_modules.color.Color.LightBlue}{progress}{my_modules.color.Color.Reset}%")
                     print(f"Streak: {my_modules.color.Color.LightMagenta}{quiz_counter.get_current_streak()}{my_modules.color.Color.Reset} ({my_modules.color.Color.LightMagenta}{quiz_counter.get_highest_streak()}{my_modules.color.Color.Reset})")
@@ -392,7 +392,7 @@ def quiz(card_set: dict, p_args, p_start_time: str):
                     num_answered += 1
                     num_remaining -= 1
 
-                    current_percent_correct = round((num_correct / num_answered), 2) * 100 if num_answered > 0 else 0.0
+                    current_percent_correct = (num_correct / num_answered) * 100 if num_answered > 0 else 0.0
                     # this is for adding data to the graph
                     this_rounds_x_axis.append(num_answered)
                     this_rounds_y_axis.append(current_percent_correct)

@@ -2,6 +2,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Build log](#build-log)
+    * [2026-12-25 16:02](#2026-12-25-1602)
     * [2026-12-06 01:35 (German time)](#2026-12-06-0135-german-time)
     * [2026-12-04 21:54 (German time)](#2026-12-04-2154-german-time)
     * [2026-11-24 09:33 (German time)](#2026-11-24-0933-german-time)
@@ -61,6 +62,10 @@
 
 
 # Build log
+
+## 2026-12-25 16:02
+
+- made it so the graph plots the actual, real number value of the accuracy on the graph, and accuracy during the round is now shown to 3 d.p.
 
 ## 2026-12-06 01:35 (German time)
 
