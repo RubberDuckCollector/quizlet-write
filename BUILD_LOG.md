@@ -2,6 +2,7 @@
 <!-- vim-markdown-toc GFM -->
 
 * [Build log](#build-log)
+    * [2026-12-27 12:23](#2026-12-27-1223)
     * [2026-12-25 16:02](#2026-12-25-1602)
     * [2026-12-06 01:35 (German time)](#2026-12-06-0135-german-time)
     * [2026-12-04 21:54 (German time)](#2026-12-04-2154-german-time)
@@ -63,6 +64,10 @@
 
 # Build log
 
+## 2026-12-27 12:23
+
+- changed the date and time usage in the code to put dashes where there are colons
+
 ## 2026-12-25 16:02
 
 - made it so the graph plots the actual, real number value of the accuracy on the graph, and accuracy during the round is now shown to 3 d.p.
@@ -87,6 +92,7 @@
 
 - made it so any `*` characters are shown in red, helps specifically if you need to differentiate between 2 different subgroups of vocab within a larger set.
 - plans to expand this to an arbitrary number of things? but that would need a config file and that's probably outside the scope of this project
+    - Mid-November update: this broke things so this feature has been reverted.
 
 ## 2026-05-09
 

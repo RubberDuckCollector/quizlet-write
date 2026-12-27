@@ -12,10 +12,12 @@ def is_japanese_char(character):
     else:
         return False
 
+
 def is_chinese_char(character):
     if '\u4E00' <= character <= '\u9FFF' or '\u3400' <= character <= '\u4DBF':
             return True
     return False
+
 
 def make_very_hard_hint() -> str:
     return "No hints!"

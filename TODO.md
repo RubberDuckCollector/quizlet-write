@@ -1,7 +1,6 @@
 # Top Priority TODO
 
 - [ ] add an optional `-adaptive_hint` flag where if the word is short enough, only the first 2 or 1 character will be shown even if the current difficulty allows for more
-- [ ] change the date and time usage in the code to put underscores where there are colons
 - [ ] let the user see how much time they spent revising vocab. can be time between 2 dates, time on 1 day or lifetime hours done. measured in hours and minutes
 - [ ] add arguments to `--make flashcard_bar_chart` and `--make session_bar_chart` that allow the user to plot graphs within a range of 2 dates. the 2 dates can be given in any order.
 - [ ] make the program print the error about no file found if everything is correct except a flashcard file
@@ -51,6 +50,7 @@
         - increment the bar when the progress is divisible by a certain number, which corresponds to a pre-mapped version of the progress bar
         - store the progress bar stages in a separate file and import them in `main.py`
 - [wip] somewhat complete 2025-07-11: make a sync function that goes through all files in `records/` and counts how many ticks and crosses there are in each file, then overwrites those figures as the `lifetime_correct` and `lifetime_incorrect` stats in `lifetime_stats.json`
+- [x] complete 2026-12-27: change the date and time usage in the code to put dashes where there are colons
 - [x] complete 2026-07-20: change documentation to `PROMPT|ANSWER` the universal langauge for `flashcard` design
 - [x] complete 2026-05-09: add an OPTIONAL command line argument that turns the regular input into `getpass.getpass("> ")`. could be called `--hide_input`.
     - if this is ticked, also show `user_response` if they get something wrong.
