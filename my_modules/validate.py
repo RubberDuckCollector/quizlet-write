@@ -33,17 +33,17 @@ def validate_file(file_path: str) -> bool:
                 continue
             elif "|" not in line:
                 # presence check for the | 
-                print(f"Error while parsing flash cards from {file_path}: a | character was not found at line {line_num}.")
+                print(f"{my_modules.color.Color.LightRed}Error while parsing flash cards from {file_path}: a | character was not found at line {my_modules.color.Color.Bold}{line_num}.{my_modules.color.Color.Reset}")
                 return False
             elif line.count("|") > 1:
                 # presence check for the | 
-                print(f"Error while parsing flash cards from {file_path}: more than one | character not found at line {line_num}.")
+                print(f"{my_modules.color.Color.LightRed}Error while parsing flash cards from {file_path}: more than one | character not found at line {my_modules.color.Color.Bold}{line_num}.")
                 return False
             else:
                 left, right = line.split("|", 1)
                 if not left.strip():
                     # presence check for the content left of the |
-                    print(f"Error while parsing flash cards from {file_path}: term (content on the left of the |) was not found at line {line_num}.")
+                    print(f"{my_modules.color.Color.LightRed}Error while parsing flash cards from {file_path}: term (content on the left of the |) was not found at line {my_modules.color.Color.Bold}{line_num}.{my_modules.color.Color.Reset}")
                     return False
                 if not right.strip():
                     # presence check for the content right of the |
@@ -52,7 +52,7 @@ def validate_file(file_path: str) -> bool:
                         - if there is no content on the right side on the line to begin with (e.g: `hello|`)
                         - an empty string will be processed, which is not what we want because the if statement will not trigger, we want the error to trigger.
                     """
-                    print(f"Error while parsing flash cards from {file_path}: definition (content on the right of the |) was not found at line {line_num}.")
+                    print(f"{my_modules.color.Color.LightRed}Error while parsing flash cards from {my_modules.color.Color.Bold}{file_path}{my_modules.color.Color.Reset}{my_modules.color.Color.LightRed}: definition (content on the right of the |) was not found at line {my_modules.color.Color.Bold}{line_num}.{my_modules.color.Color.Reset}")
                     return False
             line_num += 1
 
