@@ -1,5 +1,4 @@
 import random
-import my_modules.constants
 
 
 VALID_DIFFICULTIES = ["easy", "normal", "hard", "hard-with-spaces", "very-hard", "random-char"]

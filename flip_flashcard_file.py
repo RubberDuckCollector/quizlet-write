@@ -1,5 +1,6 @@
 import os
-import my_modules
+import validate
+
 
 def flip_flashcard_file(file_path: str) -> str:
     """
@@ -11,7 +12,7 @@ def flip_flashcard_file(file_path: str) -> str:
         path to the file specified by os.path.basename() which is where the "FILENAME_output" goes (the same dir)
     """
 
-    if not my_modules.validate.validate_file(file_path):
+    if not validate.validate_file(file_path):
         raise ValueError("Cards are not correctly formatted. See above message to fix.")
 
     output_file_path = f"{os.getcwd()}/output/{os.path.basename(file_path)}_flipped.txt"

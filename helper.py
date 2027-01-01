@@ -1,5 +1,6 @@
 import random
 
+
 def main():
     user_input: str = ""
     round_counter: int = 2
@@ -20,8 +21,6 @@ def main():
             print("False")
 
         user_input = input()
-
-
 
 
 if __name__ == "__main__":

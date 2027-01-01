@@ -1,7 +1,7 @@
 import sys
 import json
-import numpy as np
-import my_modules.color
+import color
+import plotting
 from datetime import datetime
 import matplotlib.pyplot as plt
 
@@ -65,7 +65,7 @@ def make_session_bar_chart() -> str:
 
 
         # if all goes well
-        result = f"Session bar chart created successfully in `{my_modules.color.Color.LightMagenta}stats/session-bar-charts/{my_modules.color.Color.Reset}`."
+        result = f"Session bar chart created successfully in `{color.Color.LightMagenta}stats/session-bar-charts/{color.Color.Reset}`."
         return result
     except Exception as e:
         result = f"Error: {e}\nTry revising some flash cards first so you have data to use!"
@@ -117,7 +117,7 @@ def make_flashcard_bar_chart() -> str:
             plt.savefig(f"stats/flash-card-bar-charts/{now}.pdf", bbox_inches = "tight")
 
         # if all goes well
-        result = f"Flash card bar chart created successfully in `{my_modules.color.Color.LightMagenta}stats/flash-card-bar-charts/{my_modules.color.Color.Reset}`."
+        result = f"Flash card bar chart created successfully in `{color.Color.LightMagenta}stats/flash-card-bar-charts/{color.Color.Reset}`."
         return result
     except Exception as e:
         result = f"Error: {e}\nTry revising some flash cards first so you have data to use!"
@@ -125,7 +125,7 @@ def make_flashcard_bar_chart() -> str:
 
 
 # TODO: does this need to return any values?
-def plot_session_graph(p_x_axes, p_y_axes, p_min_each_round, p_max_each_round, P_NUM_CARDS, p_start_time, p_end_time, p_this_sessions_dir, p_sys_argv_1):
+def plot_session_graph(p_x_axes, p_y_axes, p_min_each_round, p_max_each_round, P_NUM_CARDS, p_start_time, p_end_time, p_this_sessions_dir):
 
     for i, (x_data, y_data) in enumerate(zip(p_x_axes, p_y_axes)):
         # plt.plot(x_data, y_data)  # i think the dots make it more readable across a larger graph
@@ -151,7 +151,7 @@ def plot_session_graph(p_x_axes, p_y_axes, p_min_each_round, p_max_each_round, P
     plt.gca().tick_params(axis='x', labeltop=True, rotation=90)  # enable x axis numbers on the right side of the graph as well as the left, also rotates those numbers by 90 degrees to make them readable
     plt.gca().yaxis.set_ticks_position('both')
     plt.gca().tick_params(axis='y', labelright=True)  # enable y axis numbers on the top of the graph as well as the bottom
-    my_modules.plotting.saving_graph()
+    plotting.saving_graph()
     # bbox_inches = "tight" removes the bug of the title going offscreen if it's too long
     # https://stackoverflow.com/a/59372013
     plt.savefig(f"{p_this_sessions_dir}/line-graph.pdf", bbox_inches = "tight")
