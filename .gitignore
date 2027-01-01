@@ -17,3 +17,7 @@ tests/*
 zig-out/
 *.o
 target/
+build/
+dist/
+main.spec
+main
