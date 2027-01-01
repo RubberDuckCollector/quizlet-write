@@ -131,15 +131,15 @@ class StreakCounter:
         return self.highest_streak
 
 
-def underine_str_diff(answer: str, user_input: str) -> str:
+def underine_str_diff(answer: str, user_input: str, color: str) -> str:
     underlined_msg = ""
 
     for i in range(len(user_input)):
-        underlined_msg += f"{my_modules.color.Color.LightMagenta}"
+        underlined_msg += f"{color}"
         try:
             if answer[i] == user_input[i]:
                 underlined_msg += f"{my_modules.color.Color.Reset}"
-                underlined_msg += f"{my_modules.color.Color.LightMagenta}"
+                underlined_msg += f"{color}"
                 underlined_msg += answer[i]
             else:
                 underlined_msg += f"{my_modules.color.Color.Underline}"
@@ -267,13 +267,13 @@ def quiz(card_set: dict, p_args, p_start_time: str):
                     current_percent_correct = (num_correct / num_answered) * 100 if num_answered > 0 else 0.0
 
                     # this is the percentage completed in the current set
-                    progress = round(num_answered / len(card_set) * 100, 2) if num_answered > 0 else 0.0
+                    progress = num_answered / len(card_set) * 100 if num_answered > 0 else 0.0
 
                     print(f"Working from file {my_modules.color.Color.Dim}{os.path.basename(p_args.flashcard_file_path)}{my_modules.color.Color.Reset}{test_indicator}{hide_inputs_indicator}")
                     print(f"Remaining: {num_remaining}")
                     print(f"Correct: {my_modules.color.Color.Green}{num_correct}{my_modules.color.Color.Reset} ({round(current_percent_correct, 3)}%)")
                     print(f"Incorrect: {my_modules.color.Color.Red}{num_incorrect}{my_modules.color.Color.Reset}")
-                    print(f"Progress: {my_modules.color.Color.LightBlue}{progress}{my_modules.color.Color.Reset}%")
+                    print(f"Progress: {my_modules.color.Color.LightBlue}{round(progress, 3)}{my_modules.color.Color.Reset}%")
                     print(f"Streak: {my_modules.color.Color.LightMagenta}{quiz_counter.get_current_streak()}{my_modules.color.Color.Reset} ({my_modules.color.Color.LightMagenta}{quiz_counter.get_highest_streak()}{my_modules.color.Color.Reset})")
                     # print(f"DEBUG: THEORETICAL_MAX_STREAK: {THEORETICAL_MAX_STREAK}")
                     # print(f"DEBUG: sys_args: {sys_args}")
@@ -342,11 +342,11 @@ def quiz(card_set: dict, p_args, p_start_time: str):
                                 correct_answers[key_to_copy] = card_set[key_to_copy]
 
                         else:
-                            underlined = underine_str_diff(answer, user_response)
+                            underlined = underine_str_diff(answer, user_response, my_modules.color.Color.Red)
 
                             print(f"\n✓ {my_modules.color.Color.Green}{answer}{my_modules.color.Color.Reset}")
-                            print(f"✗ {my_modules.color.Color.LightMagenta}{underlined}{my_modules.color.Color.Reset}")
-                            print(f"{my_modules.color.Color.Red}Incorrect.{my_modules.color.Color.Reset} {my_modules.color.Color.Green}Correct answer{my_modules.color.Color.Reset} and {my_modules.color.Color.LightMagenta}your answer{my_modules.color.Color.Reset} above.")
+                            print(f"✗ {my_modules.color.Color.Red}{underlined}{my_modules.color.Color.Reset}")
+                            print(f"{my_modules.color.Color.Red}Incorrect.{my_modules.color.Color.Reset} {my_modules.color.Color.Green}Correct answer{my_modules.color.Color.Reset} and {my_modules.color.Color.Red}your answer{my_modules.color.Color.Reset} above.")
 
                             override = input("Override as correct? (empty answer = don't override) ")
 
