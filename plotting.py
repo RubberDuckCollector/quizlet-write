@@ -125,7 +125,7 @@ def make_flashcard_bar_chart() -> str:
 
 
 # TODO: does this need to return any values?
-def plot_session_graph(p_x_axes, p_y_axes, p_min_each_round, p_max_each_round, P_NUM_CARDS, p_start_time, p_end_time, p_this_sessions_dir):
+def plot_session_graph(p_x_axes, p_y_axes, p_min_each_round, p_max_each_round, P_NUM_CARDS, p_start_time, p_end_time, p_this_sessions_dir, p_sys_argv_1):
 
     for i, (x_data, y_data) in enumerate(zip(p_x_axes, p_y_axes)):
         # plt.plot(x_data, y_data)  # i think the dots make it more readable across a larger graph
